@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aura Pro — Beleza Inteligente</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  /* ═══════════════════════════════════
+     PREMIUM DESIGN SYSTEM — AURA PRO
+  ═══════════════════════════════════ */
+  :root{
+    --noir:#121212;
+    --noir-soft:#1E1E1E;
+    --noir-card:#242424;
+    --gold:#D4AF37;
+    --gold-light:#E8CC6A;
+    --gold-dim:#C9A030;
+    --champagne:#F7E7CE;
+    --rose-gold:#B76E79;
+    --rose-deep:#9B4F5C;
+    --white-ice:#FAFAFA;
+    --grey-premium:#F3F4F6;
+    --graphite:#2D2D2D;
+    --muted:#888;
+    --green:#2E7D32;
+    --red:#C0392B;
+    --gold-grad:linear-gradient(135deg,#D4AF37 0%,#F5D26B 45%,#C9A030 100%);
+    --rose-grad:linear-gradient(135deg,#B76E79 0%,#D4909C 50%,#9B4F5C 100%);
+    --dark-grad:linear-gradient(160deg,#1A1A1A 0%,#2D2D2D 100%);
+    --card-shadow:0 2px 20px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.04);
+    --gold-shadow:0 4px 20px rgba(212,175,55,0.25);
+    --font-display:'Playfair Display',Georgia,serif;
+    --font-body:'Poppins',sans-serif;
+    --font-ui:'Montserrat',sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:var(--grey-premium)}
+  body{font-family:var(--font-body);color:var(--noir);overflow-x:hidden}
+  .font-display{font-family:var(--font-display)}
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:0;height:0}
+
+  /* ── LAYOUT ── */
+  .app{width:100%;max-width:430px;margin:0 auto;min-height:100vh;position:relative;background:var(--white-ice)}
+
+  /* ── SCREEN TRANSITIONS ── */
+  .screen{display:none;padding:12px 16px 100px;animation:screenIn .3s cubic-bezier(.25,.46,.45,.94)}
+  .screen.active{display:block}
+
+  @keyframes screenIn{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  @keyframes scanL{0%{top:10%}50%{top:80%}100%{top:10%}}
+  @keyframes shimmer{
+    0%{background-position:-200% 0}
+    100%{background-position:200% 0}
+  }
+  @keyframes goldPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0.4)}
+    50%{box-shadow:0 0 0 8px rgba(212,175,55,0)}
+  }
+  @keyframes floatUp{
+    from{opacity:0;transform:translateY(6px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes sparkle{
+    0%,100%{transform:scale(1) rotate(0deg);opacity:1}
+    25%{transform:scale(1.2) rotate(-5deg);opacity:.8}
+    75%{transform:scale(.9) rotate(5deg);opacity:.9}
+  }
+
+  /* ── SKELETON LOADING ── */
+  .skeleton{
+    background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);
+    background-size:200% 100%;
+    animation:shimmer 1.5s infinite;
+    border-radius:8px;
+  }
+
+  /* ── CARDS ── */
+  .gc{
+    background:#fff;
+    border-radius:20px;
+    padding:16px;
+    border:1px solid rgba(212,175,55,0.08);
+    box-shadow:var(--card-shadow);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .gc:has(button:active){transform:scale(0.99)}
+
+  /* Premium dark card variant */
+  .gc-dark{
+    background:var(--graphite);
+    border:1px solid rgba(212,175,55,0.15);
+    box-shadow:0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  /* Gold accent card */
+  .gc-gold{
+    background:linear-gradient(135deg,#fffdf5,#fff8e8);
+    border:1px solid rgba(212,175,55,0.2);
+  }
+
+  /* ── DIVIDER LINE ── */
+  .gold-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,0.3),transparent);margin:12px 0}
+
+  /* ── BADGES ── */
+  .badge{
+    display:inline-flex;align-items:center;
+    padding:3px 10px;border-radius:20px;
+    font-size:8px;font-weight:700;
+    background:rgba(183,110,121,0.1);color:var(--rose-gold);
+    letter-spacing:.1em;text-transform:uppercase;
+    font-family:var(--font-ui);
+  }
+  .badge-gold{
+    background:linear-gradient(135deg,rgba(212,175,55,0.12),rgba(212,175,55,0.06));
+    color:var(--gold-dim);
+    border:1px solid rgba(212,175,55,0.2);
+  }
+  .badge-dark{background:rgba(18,18,18,0.07);color:var(--graphite)}
+
+  /* ── PREMIUM BUTTONS ── */
+  .bp{
+    background:var(--gold-grad);
+    color:var(--noir);
+    border:none;
+    border-radius:16px;
+    font-family:var(--font-ui);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.06em;
+    cursor:pointer;
+    box-shadow:var(--gold-shadow);
+    transition:all .2s cubic-bezier(.25,.46,.45,.94);
+    text-transform:uppercase;
+  }
+  .bp:active{transform:scale(0.97);box-shadow:0 2px 10px rgba(212,175,55,0.2)}
+  .bp:hover{box-shadow:0 6px 28px rgba(212,175,55,0.35)}
+
+  /* Secondary button */
+  .bp-outline{
+    background:transparent;
+    color:var(--gold-dim);
+    border:1.5px solid rgba(212,175,55,0.4);
+    border-radius:16px;
+    font-family:var(--font-ui);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.06em;
+    cursor:pointer;
+    transition:all .2s;
+    text-transform:uppercase;
+  }
+  .bp-outline:active{background:rgba(212,175,55,0.06)}
+
+  /* ── INPUTS ── */
+  input,select,textarea{
+    width:100%;
+    background:#fafafa;
+    border:1.5px solid rgba(212,175,55,0.15);
+    border-radius:14px;
+    padding:12px 16px;
+    font-family:var(--font-body);
+    font-size:13px;
+    font-weight:400;
+    color:var(--noir);
+    outline:none;
+    transition:border-color .25s, box-shadow .25s;
+    -webkit-appearance:none;
+  }
+  input:focus,select:focus,textarea:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(212,175,55,0.1);
+    background:#fff;
+  }
+  input::placeholder,textarea::placeholder{color:#bbb;font-weight:300}
+  textarea{resize:none}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4AF37' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+
+  /* ── HEADER ── */
+  .sticky-hdr{
+    position:sticky;top:0;z-index:40;
+    padding:16px 16px 10px;
+    background:rgba(250,250,250,0.92);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(212,175,55,0.08);
+  }
+
+  /* ── BOTTOM NAV — PREMIUM ── */
+  #nav{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:430px;
+    background:rgba(18,18,18,0.97);
+    backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    border-top:1px solid rgba(212,175,55,0.15);
+    padding:10px 8px env(safe-area-inset-bottom,16px);
+    display:flex;align-items:center;justify-content:space-around;
+    z-index:50;
+  }
+  .nb{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    cursor:pointer;min-width:48px;padding:4px;
+    color:rgba(255,255,255,0.3);
+    font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    transition:all .25s cubic-bezier(.25,.46,.45,.94);
+    border:none;background:none;
+    font-family:var(--font-ui);
+  }
+  .nb i{font-size:19px;transition:transform .25s}
+  .nb.on{color:var(--gold)}
+  .nb.on i{transform:translateY(-1px)}
+  .nb.cn{
+    width:54px;height:54px;border-radius:18px;
+    background:var(--gold-grad);
+    color:var(--noir);
+    display:flex;align-items:center;justify-content:center;
+    margin-top:-18px;
+    box-shadow:var(--gold-shadow),0 0 0 3px rgba(18,18,18,0.97),0 0 0 4px rgba(212,175,55,0.2);
+    font-size:22px;flex-direction:row;min-width:54px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nb.cn:active{transform:scale(0.93)}
+
+  /* ── MODALS ── */
+  .mo{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.65);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+  .mo.open{display:flex}
+  .mc{
+    background:var(--white-ice);
+    border-radius:28px 28px 0 0;
+    padding:20px 18px 40px;
+    width:100%;max-width:430px;
+    max-height:92vh;overflow-y:auto;
+    animation:slideUp .32s cubic-bezier(.25,.46,.45,.94);
+  }
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .mh{
+    width:36px;height:3px;border-radius:4px;
+    background:linear-gradient(90deg,var(--gold),var(--rose-gold));
+    margin:0 auto 20px;opacity:.6;
+  }
+
+  /* ── SEGMENTED CONTROL ── */
+  .seg{
+    display:flex;
+    background:#f3f4f6;
+    border-radius:18px;padding:3px;
+    border:1px solid rgba(212,175,55,0.1);
+    margin-bottom:14px;gap:3px;
+  }
+  .seg button{
+    flex:1;padding:9px 4px;border-radius:14px;border:none;
+    font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    cursor:pointer;background:transparent;color:#aaa;
+    transition:all .25s;font-family:var(--font-ui);
+  }
+  .seg button.on{
+    background:var(--noir);
+    color:var(--gold);
+    box-shadow:0 2px 12px rgba(0,0,0,0.18);
+  }
+
+  /* ── PROFILE TABS ── */
+  .ptab{
+    flex:1;padding:10px 4px;border-radius:14px;
+    font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    text-align:center;cursor:pointer;transition:all .25s;
+    border:none;background:transparent;color:#aaa;
+    font-family:var(--font-ui);
+  }
+  .ptab.on{
+    background:var(--noir);color:var(--gold);
+    box-shadow:0 2px 10px rgba(0,0,0,0.12);
+  }
+
+  /* ── TIMELINE ── */
+  .tl-item{display:flex;gap:12px;padding-bottom:16px;position:relative}
+  .tl-item:not(:last-child)::before{
+    content:'';position:absolute;left:17px;top:36px;bottom:0;
+    width:1px;background:linear-gradient(to bottom,rgba(212,175,55,0.2),transparent);
+  }
+  .tl-dot{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+  /* ── CLIENT CARDS ── */
+  .cli-card{
+    background:#fff;border-radius:20px;padding:14px;
+    border:1px solid rgba(212,175,55,0.08);
+    display:flex;align-items:center;gap:12px;
+    cursor:pointer;transition:all .2s cubic-bezier(.25,.46,.45,.94);
+    box-shadow:var(--card-shadow);
+  }
+  .cli-card:active{transform:scale(0.983);box-shadow:0 1px 8px rgba(0,0,0,0.06)}
+  .avi{
+    width:48px;height:48px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;flex-shrink:0;
+    letter-spacing:-0.5px;font-family:var(--font-ui);
+  }
+  .cat-pill{
+    display:inline-flex;align-items:center;
+    padding:3px 9px;border-radius:10px;
+    font-size:8px;font-weight:700;letter-spacing:.06em;
+    font-family:var(--font-ui);text-transform:uppercase;
+  }
+
+  /* ── POINTS RING ── */
+  .pts-ring{position:relative;width:80px;height:80px}
+  .pts-ring svg{transform:rotate(-90deg)}
+  .pts-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+  /* ── FORM SECTION LABEL ── */
+  .fsl{
+    font-size:8px;font-weight:800;text-transform:uppercase;
+    letter-spacing:.22em;color:var(--gold-dim);
+    margin-bottom:8px;margin-top:18px;display:block;
+    font-family:var(--font-ui);
+  }
+  .fsl:first-child{margin-top:0}
+  .fsl::after{content:'';display:block;width:24px;height:1px;background:var(--gold-grad);margin-top:3px}
+
+  /* ── SEARCH ── */
+  .srch-wrap{position:relative;margin-bottom:16px}
+  .srch-wrap i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gold-dim);font-size:13px;pointer-events:none}
+  .srch-wrap input{padding-left:44px;border-radius:18px}
+
+  /* ── EMPTY STATE ── */
+  .empty{text-align:center;padding:52px 20px}
+  .empty i{font-size:36px;color:rgba(212,175,55,0.25);margin-bottom:12px;display:block}
+
+  /* ── TOAST ── */
+  #toast{
+    position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--noir);color:var(--gold);
+    padding:12px 22px;border-radius:20px;
+    font-size:12px;font-weight:700;font-family:var(--font-ui);letter-spacing:.04em;
+    opacity:0;transition:all .35s cubic-bezier(.25,.46,.45,.94);
+    pointer-events:none;z-index:999;white-space:nowrap;
+    box-shadow:0 6px 30px rgba(0,0,0,0.3),inset 0 1px 0 rgba(212,175,55,0.2);
+    border:1px solid rgba(212,175,55,0.2);
+  }
+
+  /* ── SCANNER ── */
+  #scanner{position:fixed;inset:0;z-index:150;background:linear-gradient(180deg,#0a0a0a,#1a1a1a);display:none;flex-direction:column}
+
+  /* ── VIP BUTTONS ── */
+  .vip-btn{font-family:var(--font-ui);transition:all .2s}
+  .vip-btn:active{transform:scale(0.96)}
+
+  /* ── STOCK FILTER ── */
+  .sf{transition:all .2s}
+  .sf:active{transform:scale(0.96)}
+
+  /* ── FIN TAB ── */
+  .ft{font-family:var(--font-ui);transition:all .2s}
+
+  /* ── CHART ── */
+  #ch-cf{cursor:default}
+
+  /* ── KPI CARD HOVER ── */
+  .kpi-card{
+    background:#fff;border-radius:20px;padding:16px;
+    border:1px solid rgba(212,175,55,0.1);
+    box-shadow:var(--card-shadow);
+    transition:transform .2s, box-shadow .2s;
+    position:relative;overflow:hidden;
+  }
+  .kpi-card::after{
+    content:'';position:absolute;top:0;right:0;
+    width:60px;height:60px;
+    background:radial-gradient(circle at top right,rgba(212,175,55,0.07),transparent 70%);
+    pointer-events:none;
+  }
+
+  /* ── GOLD LINE ACCENT ── */
+  .gold-line{
+    width:100%;height:2px;
+    background:var(--gold-grad);
+    border-radius:2px;margin-bottom:16px;
+    opacity:.4;
+  }
+
+  /* ── PRODUCT CARD ── */
+  .prod-card{
+    background:#fff;border-radius:20px;padding:14px;
+    border:1px solid rgba(212,175,55,0.08);
+    box-shadow:var(--card-shadow);
+    display:flex;align-items:center;gap:12px;
+    transition:all .2s;
+  }
+  .prod-card:active{transform:scale(0.984)}
+
+  /* ── FIN ROW ── */
+  .fin-row{
+    background:#fff;border-radius:18px;padding:14px;
+    border:1px solid rgba(212,175,55,0.08);
+    box-shadow:var(--card-shadow);
+    display:flex;align-items:center;gap:12px;
+  }
+
+  /* ── INSIGHT CARD ── */
+  .insight-card{
+    background:linear-gradient(135deg,var(--noir) 0%,var(--graphite) 100%);
+    border:1px solid rgba(212,175,55,0.2);
+    border-radius:20px;padding:16px;margin-bottom:14px;
+    position:relative;overflow:hidden;
+    box-shadow:0 4px 24px rgba(0,0,0,0.12);
+  }
+  .insight-card::before{
+    content:'';position:absolute;top:-20px;right:-20px;
+    width:100px;height:100px;
+    background:radial-gradient(circle,rgba(212,175,55,0.12),transparent 70%);
+    pointer-events:none;
+  }
+
+  /* ── PREMIUM QUICK ACTION ── */
+  .qa-btn{
+    background:#fff;border-radius:20px;padding:16px 8px;
+    border:1px solid rgba(212,175,55,0.08);
+    box-shadow:var(--card-shadow);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    cursor:pointer;transition:all .22s cubic-bezier(.25,.46,.45,.94);
+    border:none;
+  }
+  .qa-btn:active{transform:scale(0.93);box-shadow:0 1px 8px rgba(0,0,0,0.05)}
+  .qa-icon{
+    width:48px;height:48px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    transition:transform .2s;
+  }
+  .qa-btn:active .qa-icon{transform:scale(0.9)}
+  .qa-label{
+    font-size:9px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--noir);
+    font-family:var(--font-ui);
+  }
+
+  /* ── SECTION TITLE ── */
+  .sec-title{
+    font-family:var(--font-display);
+    font-size:17px;font-weight:700;
+    color:var(--noir);
+    letter-spacing:-.01em;
+  }
+
+  /* ── REPORT BUTTON ── */
+  .rep-btn{
+    background:#fff;border-radius:20px;padding:14px 16px;
+    border:1px solid rgba(212,175,55,0.1);
+    box-shadow:var(--card-shadow);
+    display:flex;align-items:center;gap:14px;
+    width:100%;text-align:left;cursor:pointer;
+    transition:all .2s;
+  }
+  .rep-btn:active{transform:scale(0.984)}
+
+  /* ── STOCK STATUS PILL ── */
+  .stk-ok{color:var(--green);background:rgba(46,125,50,0.08)}
+  .stk-warn{color:#B45309;background:rgba(180,83,9,0.08)}
+  .stk-crit{color:var(--red);background:rgba(192,57,43,0.08)}
+
+  /* ── PREMIUM MICRO-DETAILS ── */
+  .gold-dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--gold-grad);
+    display:inline-block;margin-right:6px;flex-shrink:0;
+  }
+
+  /* ── ENTRY ANIMATIONS ── */
+  .gc,.kpi-card,.cli-card,.prod-card,.fin-row,.rep-btn{
+    animation:floatUp .3s ease both;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <div class="sticky-hdr">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div style="width:38px;height:38px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--noir);box-shadow:0 4px 16px rgba(0,0,0,0.2),inset 0 1px 0 rgba(212,175,55,0.2)">
+          <i class="fas fa-gem" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:13px"></i>
+        </div>
+        <div>
+          <h1 class="font-display" style="font-size:18px;font-weight:700;line-height:1;color:var(--noir);letter-spacing:-.01em">Aura Pro</h1>
+          <p style="font-size:7px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--gold-dim);font-family:var(--font-ui);margin-top:1px">Beleza Inteligente</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button id="hdr-action-btn" onclick="headerAction()" style="background:var(--noir);border:1px solid rgba(212,175,55,0.3);border-radius:14px;padding:8px 16px;color:var(--gold);font-size:10px;font-weight:800;cursor:pointer;font-family:var(--font-ui);letter-spacing:.08em;text-transform:uppercase;display:none;transition:all .2s">
+          <i class="fas fa-plus" style="margin-right:5px"></i><span id="hdr-action-label">Novo</span>
+        </button>
+        <button onclick="go('rel')" style="width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid rgba(212,175,55,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,0.05);transition:all .2s">
+          <i class="fas fa-chart-simple" style="color:var(--gold-dim);font-size:13px"></i>
+        </button>
+        <div style="width:36px;height:36px;border-radius:12px;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--noir);font-family:var(--font-ui);box-shadow:var(--gold-shadow)">MC</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN: HOME / DASHBOARD
+  ═══════════════════════════════════════════ -->
+  <section id="s-home" class="screen active">
+
+    <!-- AI Insight -->
+    <div class="insight-card">
+      <div style="display:flex;align-items:flex-start;gap:12px;position:relative">
+        <div style="width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.2)">
+          <i class="fas fa-sparkles" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:14px;animation:sparkle 3s ease-in-out infinite"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <p style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;font-family:var(--font-ui)">Insight da Aura ✦</p>
+          <p id="ai-text" style="font-size:12px;line-height:1.6;font-weight:400;color:rgba(255,255,255,0.8);font-family:var(--font-body)"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+      <button onclick="openScanner()" class="qa-btn" style="background:#fff;border:1px solid rgba(212,175,55,0.1);box-shadow:var(--card-shadow)">
+        <div class="qa-icon" style="background:var(--noir)">
+          <i class="fas fa-barcode" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:18px"></i>
+        </div>
+        <span class="qa-label">Scanner</span>
+      </button>
+      <button onclick="go('vendas')" class="qa-btn" style="background:#fff;border:1px solid rgba(212,175,55,0.1);box-shadow:var(--card-shadow)">
+        <div class="qa-icon" style="background:linear-gradient(135deg,rgba(46,125,50,0.1),rgba(46,125,50,0.06));border:1px solid rgba(46,125,50,0.12)">
+          <i class="fas fa-cart-plus" style="color:var(--green);font-size:18px"></i>
+        </div>
+        <span class="qa-label">Venda</span>
+      </button>
+      <button onclick="go('cli');setTimeout(openCad,100)" class="qa-btn" style="background:#fff;border:1px solid rgba(212,175,55,0.1);box-shadow:var(--card-shadow)">
+        <div class="qa-icon" style="background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(212,175,55,0.06));border:1px solid rgba(212,175,55,0.15)">
+          <i class="fas fa-user-plus" style="color:var(--gold-dim);font-size:18px"></i>
+        </div>
+        <span class="qa-label">Cliente</span>
+      </button>
+    </div>
+
+    <!-- KPI Cards -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="kpi-card">
+        <p style="font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--muted);margin-bottom:5px;font-family:var(--font-ui)">Vendas Hoje</p>
+        <p class="font-display" style="font-size:22px;font-weight:700;color:var(--noir);letter-spacing:-.02em">R$ 2.847</p>
+        <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:8px;font-weight:800;margin-top:6px;background:rgba(46,125,50,0.08);color:var(--green);font-family:var(--font-ui)"><i class="fas fa-arrow-up" style="font-size:7px"></i>+12%</span>
+      </div>
+      <div class="kpi-card">
+        <p style="font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--muted);margin-bottom:5px;font-family:var(--font-ui)">Ticket Médio</p>
+        <p class="font-display" style="font-size:22px;font-weight:700;color:var(--noir);letter-spacing:-.02em">R$ 189</p>
+        <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:8px;font-weight:800;margin-top:6px;background:rgba(46,125,50,0.08);color:var(--green);font-family:var(--font-ui)"><i class="fas fa-arrow-up" style="font-size:7px"></i>+5%</span>
+      </div>
+      <div class="kpi-card" style="background:var(--noir);border:1px solid rgba(212,175,55,0.18)">
+        <p style="font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,0.4);margin-bottom:5px;font-family:var(--font-ui)">A Receber</p>
+        <p class="font-display" style="font-size:22px;font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em">R$ 8.340</p>
+        <p style="font-size:8px;color:rgba(255,255,255,0.35);margin-top:6px;font-family:var(--font-ui)">4 parcelas</p>
+      </div>
+      <div class="kpi-card">
+        <p style="font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--muted);margin-bottom:5px;font-family:var(--font-ui)">Lucro Líquido</p>
+        <p class="font-display" style="font-size:22px;font-weight:700;color:var(--green);letter-spacing:-.02em">R$ 12.460</p>
+        <p style="font-size:8px;color:var(--muted);margin-top:6px;font-family:var(--font-ui)">Margem 34%</p>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="gc" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <p class="sec-title">Fluxo de Caixa</p>
+        <span class="badge badge-gold">7 dias</span>
+      </div>
+      <div style="height:130px"><canvas id="ch-cf"></canvas></div>
+    </div>
+
+    <!-- Estoque Crítico -->
+    <div style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <p class="sec-title">Estoque Crítico</p>
+        <button onclick="go('estoque')" style="font-size:10px;font-weight:800;color:var(--gold-dim);background:none;border:none;cursor:pointer;font-family:var(--font-ui);letter-spacing:.06em;text-transform:uppercase">Ver tudo →</button>
+      </div>
+      <div id="crit-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <!-- Top Vendas -->
+    <div style="margin-bottom:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <p class="sec-title">Top Vendas</p>
+        <span class="badge badge-gold"><i class="fas fa-fire" style="font-size:7px;margin-right:4px"></i>Semana</span>
+      </div>
+      <div id="top-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN: CLIENTES
+  ═══════════════════════════════════════════ -->
+  <section id="s-cli" class="screen">
+
+    <!-- Stats -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+      <div class="gc" style="text-align:center;padding:12px 8px">
+        <p style="font-size:7px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin-bottom:3px;font-family:var(--font-ui)">Total</p>
+        <p class="font-display" style="font-size:24px;font-weight:700;color:var(--noir)" id="stat-total">0</p>
+      </div>
+      <div class="gc" style="text-align:center;padding:12px 8px;background:var(--noir);border:1px solid rgba(212,175,55,0.18)">
+        <p style="font-size:7px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin-bottom:3px;font-family:var(--font-ui)">VIPs</p>
+        <p class="font-display" style="font-size:24px;font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent" id="stat-vip">0</p>
+      </div>
+      <div class="gc" style="text-align:center;padding:12px 8px;background:linear-gradient(135deg,rgba(183,110,121,0.06),rgba(183,110,121,0.03));border:1px solid rgba(183,110,121,0.12)">
+        <p style="font-size:7px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin-bottom:3px;font-family:var(--font-ui)">Aniversários</p>
+        <p class="font-display" style="font-size:24px;font-weight:700;color:var(--rose-gold)" id="stat-bday">0</p>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="srch-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="cli-s" placeholder="Buscar cliente..." oninput="renderCli()">
+    </div>
+
+    <!-- Segment -->
+    <div class="seg">
+      <button class="on" onclick="cliSegment('all',this)">Todos</button>
+      <button onclick="cliSegment('vip',this)">VIP</button>
+      <button onclick="cliSegment('aniver',this)">Aniversário</button>
+      <button onclick="cliSegment('inativos',this)">Inativos</button>
+    </div>
+
+    <!-- AI Insight Clientes -->
+    <div class="insight-card">
+      <p style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;font-family:var(--font-ui)">
+        <i class="fas fa-sparkles" style="-webkit-text-fill-color:var(--gold);margin-right:5px"></i>Insight Clientes ✦
+      </p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.75);line-height:1.6;font-family:var(--font-body)" id="cli-insight">Analisando base de clientes...</p>
+    </div>
+
+    <!-- Client List -->
+    <div id="cli-list" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN: ESTOQUE
+  ═══════════════════════════════════════════ -->
+  <section id="s-estoque" class="screen">
+    <div class="srch-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="stk-s" placeholder="Buscar produto..." oninput="renderStk()">
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none">
+      <button onclick="stkFilter('all',this)" class="sf" style="flex-shrink:0;padding:9px 16px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--noir);color:var(--gold);border:1px solid rgba(212,175,55,0.2);cursor:pointer;font-family:var(--font-ui)">Todos</button>
+      <button onclick="stkFilter('green',this)" class="sf" style="flex-shrink:0;padding:9px 16px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--muted);border:1px solid rgba(0,0,0,0.06);cursor:pointer;font-family:var(--font-ui)">Ideal</button>
+      <button onclick="stkFilter('yellow',this)" class="sf" style="flex-shrink:0;padding:9px 16px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--muted);border:1px solid rgba(0,0,0,0.06);cursor:pointer;font-family:var(--font-ui)">Atenção</button>
+      <button onclick="stkFilter('red',this)" class="sf" style="flex-shrink:0;padding:9px 16px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--muted);border:1px solid rgba(0,0,0,0.06);cursor:pointer;font-family:var(--font-ui)">Crítico</button>
+    </div>
+    <div id="stk-list" style="display:flex;flex-direction:column;gap:10px;padding-bottom:16px"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN: VENDAS
+  ═══════════════════════════════════════════ -->
+  <section id="s-vendas" class="screen">
+    <div class="srch-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="sl-s" placeholder="Buscar produto..." oninput="renderSl()">
+    </div>
+    <div id="sl-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>
+    <div id="cart-sec" class="gc" style="display:none;margin-bottom:14px;border:1px solid rgba(212,175,55,0.12)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <p class="sec-title"><i class="fas fa-shopping-bag" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-right:8px"></i>Carrinho</p>
+        <button onclick="clrCart()" style="font-size:9px;font-weight:800;color:var(--rose-gold);background:none;border:none;cursor:pointer;font-family:var(--font-ui);letter-spacing:.08em;text-transform:uppercase">Limpar</button>
+      </div>
+      <div id="cart-items" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
+      <div class="gold-divider"></div>
+      <div style="padding-top:4px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><span style="color:var(--muted);font-family:var(--font-body)">Subtotal</span><span id="c-sub" style="font-weight:600;color:var(--noir)">R$ 0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;margin-bottom:16px"><span class="font-display" style="font-weight:700;color:var(--noir)">Total</span><span id="c-tot" class="font-display" style="font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent">R$ 0</span></div>
+        <button onclick="toast('Processando pagamento...')" class="bp" style="width:100%;padding:15px;font-size:11px"><i class="fas fa-credit-card" style="margin-right:8px"></i>Ir para Pagamento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN: FINANCEIRO
+  ═══════════════════════════════════════════ -->
+  <section id="s-fin" class="screen">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="gc" style="text-align:center;padding:18px 8px;background:linear-gradient(135deg,rgba(46,125,50,0.04),rgba(46,125,50,0.01));border:1px solid rgba(46,125,50,0.1)">
+        <p style="font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--muted);margin-bottom:5px;font-family:var(--font-ui)">A Receber</p>
+        <p class="font-display" style="font-size:24px;font-weight:700;color:var(--green)">R$ 8.340</p>
+        <p style="font-size:8px;color:var(--muted);margin-top:5px;font-family:var(--font-ui)">4 parcelas</p>
+      </div>
+      <div class="gc" style="text-align:center;padding:18px 8px;background:linear-gradient(135deg,rgba(183,110,121,0.05),rgba(183,110,121,0.01));border:1px solid rgba(183,110,121,0.1)">
+        <p style="font-size:8px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--muted);margin-bottom:5px;font-family:var(--font-ui)">A Pagar</p>
+        <p class="font-display" style="font-size:24px;font-weight:700;color:var(--rose-gold)">R$ 3.780</p>
+        <p style="font-size:8px;color:var(--muted);margin-top:5px;font-family:var(--font-ui)">3 contas</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:3px;margin-bottom:16px;background:#f3f4f6;border-radius:18px;padding:3px;border:1px solid rgba(212,175,55,0.08)">
+      <button onclick="finTab('rec',this)" class="ft" style="flex:1;padding:11px 4px;border-radius:14px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:var(--noir);color:var(--gold);border:none">A Receber</button>
+      <button onclick="finTab('pag',this)" class="ft" style="flex:1;padding:11px 4px;border-radius:14px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:transparent;color:#aaa;border:none">A Pagar</button>
+    </div>
+    <div id="fin-rec" style="display:flex;flex-direction:column;gap:10px;padding-bottom:16px"></div>
+    <div id="fin-pag" style="display:none;flex-direction:column;gap:10px;padding-bottom:16px"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN: RELATÓRIOS
+  ═══════════════════════════════════════════ -->
+  <section id="s-rel" class="screen">
+    <div class="gc" style="background:var(--noir);border:1px solid rgba(212,175,55,0.18);text-align:center;padding:28px 16px;margin-bottom:20px">
+      <p class="font-display" style="font-size:15px;font-weight:400;color:rgba(255,255,255,0.7);margin-bottom:16px;font-style:italic">Peça seu relatório por voz</p>
+      <button id="vbtn" onclick="toggleVoice()" style="width:68px;height:68px;border-radius:50%;background:var(--gold-grad);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:var(--gold-shadow);transition:all .3s;animation:goldPulse 3s infinite">
+        <i class="fas fa-microphone" style="color:var(--noir);font-size:22px"></i>
+      </button>
+      <p id="vstat" style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:.12em;text-transform:uppercase;font-family:var(--font-ui)">Toque para falar</p>
+    </div>
+    <p class="sec-title" style="margin-bottom:14px">Relatórios PDF</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button onclick="toast('Gerando relatório de Vendas...')" class="rep-btn">
+        <div style="width:42px;height:42px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(46,125,50,0.08),rgba(46,125,50,0.04));border:1px solid rgba(46,125,50,0.12);flex-shrink:0"><i class="fas fa-chart-line" style="color:var(--green);font-size:15px"></i></div>
+        <div style="flex:1"><p style="font-size:13px;font-weight:600;color:var(--noir);font-family:var(--font-body)">Vendas</p><p style="font-size:9px;color:var(--muted);font-family:var(--font-ui);letter-spacing:.04em">Performance e faturamento</p></div>
+        <i class="fas fa-file-pdf" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:15px"></i>
+      </button>
+      <button onclick="toast('Gerando relatório de Estoque...')" class="rep-btn">
+        <div style="width:42px;height:42px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(183,110,121,0.08),rgba(183,110,121,0.04));border:1px solid rgba(183,110,121,0.12);flex-shrink:0"><i class="fas fa-boxes-stacked" style="color:var(--rose-gold);font-size:15px"></i></div>
+        <div style="flex:1"><p style="font-size:13px;font-weight:600;color:var(--noir);font-family:var(--font-body)">Estoque</p><p style="font-size:9px;color:var(--muted);font-family:var(--font-ui);letter-spacing:.04em">Posição e curva ABC</p></div>
+        <i class="fas fa-file-pdf" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:15px"></i>
+      </button>
+      <button onclick="toast('Gerando relatório Financeiro...')" class="rep-btn">
+        <div style="width:42px;height:42px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.15);flex-shrink:0"><i class="fas fa-coins" style="color:var(--gold-dim);font-size:15px"></i></div>
+        <div style="flex:1"><p style="font-size:13px;font-weight:600;color:var(--noir);font-family:var(--font-body)">Financeiro</p><p style="font-size:9px;color:var(--muted);font-family:var(--font-ui);letter-spacing:.04em">Pagar, receber e lucro</p></div>
+        <i class="fas fa-file-pdf" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:15px"></i>
+      </button>
+      <button onclick="toast('Gerando relatório de Clientes...')" class="rep-btn">
+        <div style="width:42px;height:42px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(18,18,18,0.06),rgba(18,18,18,0.03));border:1px solid rgba(18,18,18,0.08);flex-shrink:0"><i class="fas fa-users" style="color:var(--noir);font-size:15px"></i></div>
+        <div style="flex:1"><p style="font-size:13px;font-weight:600;color:var(--noir);font-family:var(--font-body)">Clientes</p><p style="font-size:9px;color:var(--muted);font-family:var(--font-ui);letter-spacing:.04em">Base, VIPs e fidelidade</p></div>
+        <i class="fas fa-file-pdf" style="background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:15px"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       BOTTOM NAV
+  ═══════════════════════════════════════════ -->
+  <nav id="nav">
+    <button class="nb on" onclick="go('home')" data-s="home"><i class="fas fa-house"></i><span>Início</span></button>
+    <button class="nb" onclick="go('estoque')" data-s="estoque"><i class="fas fa-boxes-stacked"></i><span>Estoque</span></button>
+    <button class="nb cn" onclick="navCenter()"><i class="fas fa-qrcode" style="color:var(--noir)"></i></button>
+    <button class="nb" onclick="go('cli')" data-s="cli"><i class="fas fa-users"></i><span>Clientes</span></button>
+    <button class="nb" onclick="go('fin')" data-s="fin"><i class="fas fa-wallet"></i><span>Finanças</span></button>
+  </nav>
+
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════
+     SCANNER OVERLAY
+═══════════════════════════════════════════ -->
+<div id="scanner" style="position:fixed;inset:0;z-index:150;background:linear-gradient(180deg,#0a0a0a,#1a1a1a);display:none;flex-direction:column">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 16px 8px">
+    <button onclick="closeScanner()" style="width:38px;height:38px;border-radius:14px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.2);cursor:pointer;display:flex;align-items:center;justify-content:center">
+      <i class="fas fa-arrow-left" style="color:var(--gold);font-size:14px"></i>
+    </button>
+    <p class="font-display" style="font-size:16px;font-weight:600;color:#fff;letter-spacing:.02em">Scanner</p>
+    <div style="width:38px"></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px">
+    <div style="width:240px;height:240px;border:1.5px solid rgba(212,175,55,0.3);border-radius:28px;position:relative">
+      <div style="position:absolute;left:8%;right:8%;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-light),transparent);box-shadow:0 0 20px rgba(212,175,55,0.5);animation:scanL 2.5s ease-in-out infinite"></div>
+      <div style="position:absolute;top:-2px;left:-2px;width:22px;height:22px;border-top:2.5px solid var(--gold);border-left:2.5px solid var(--gold);border-radius:6px 0 0 0"></div>
+      <div style="position:absolute;top:-2px;right:-2px;width:22px;height:22px;border-top:2.5px solid var(--gold);border-right:2.5px solid var(--gold);border-radius:0 6px 0 0"></div>
+      <div style="position:absolute;bottom:-2px;left:-2px;width:22px;height:22px;border-bottom:2.5px solid var(--gold);border-left:2.5px solid var(--gold);border-radius:0 0 0 6px"></div>
+      <div style="position:absolute;bottom:-2px;right:-2px;width:22px;height:22px;border-bottom:2.5px solid var(--gold);border-right:2.5px solid var(--gold);border-radius:0 0 6px 0"></div>
+    </div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:22px;text-align:center;font-family:var(--font-body)">Aponte para o código de barras</p>
+  </div>
+  <div style="padding:16px 24px 40px">
+    <button onclick="simScan()" class="bp" style="width:100%;padding:15px;font-size:11px">
+      <i class="fas fa-bolt" style="margin-right:8px"></i>Simular Escaneamento
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL: CADASTRO DE CLIENTE
+═══════════════════════════════════════════ -->
+<div id="m-cad" class="mo">
+  <div class="mc">
+    <div class="mh"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+      <p id="cad-title" class="font-display" style="font-size:21px;font-weight:700;color:var(--noir);letter-spacing:-.01em">Novo Cliente</p>
+      <button onclick="clModal('m-cad')" style="width:34px;height:34px;border-radius:12px;background:var(--grey-premium);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s">
+        <i class="fas fa-xmark" style="color:var(--muted);font-size:14px"></i>
+      </button>
+    </div>
+
+    <!-- Avatar preview -->
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px">
+      <div id="cad-avi" style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(212,175,55,0.05));border:1.5px solid rgba(212,175,55,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--gold-dim);flex-shrink:0;letter-spacing:-1px;font-family:var(--font-ui)">??</div>
+      <div>
+        <p style="font-size:12px;font-weight:600;color:var(--noir);margin-bottom:3px;font-family:var(--font-body)">Avatar gerado automaticamente</p>
+        <p style="font-size:10px;color:var(--muted);font-family:var(--font-body)">Digite o nome para visualizar</p>
+      </div>
+    </div>
+
+    <!-- Informações Pessoais -->
+    <span class="fsl">Informações Pessoais</span>
+    <div style="margin-bottom:10px">
+      <input id="f-nome" type="text" placeholder="Nome completo *" oninput="onCadName()">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <input id="f-nasc" type="date">
+      <select id="f-genero">
+        <option value="">Gênero</option>
+        <option value="F">Feminino</option>
+        <option value="M">Masculino</option>
+        <option value="O">Outro</option>
+      </select>
+    </div>
+
+    <!-- Contato -->
+    <span class="fsl">Contato</span>
+    <div style="margin-bottom:10px">
+      <input id="f-tel" type="tel" placeholder="WhatsApp (98) 9xxxx-xxxx">
+    </div>
+    <div style="margin-bottom:10px">
+      <input id="f-email" type="email" placeholder="E-mail">
+    </div>
+    <div style="margin-bottom:10px">
+      <input id="f-insta" type="text" placeholder="Instagram @usuário">
+    </div>
+
+    <!-- Perfil de Compra -->
+    <span class="fsl">Perfil de Compra</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <select id="f-cat">
+        <option value="Perfumaria">Perfumaria</option>
+        <option value="Maquiagem">Maquiagem</option>
+        <option value="Skincare">Skincare</option>
+        <option value="Cabelos">Cabelos</option>
+        <option value="Geral">Geral</option>
+      </select>
+      <select id="f-freq">
+        <option value="Mensal">Mensal</option>
+        <option value="Quinzenal">Quinzenal</option>
+        <option value="Semanal">Semanal</option>
+        <option value="Esporádico">Esporádico</option>
+      </select>
+    </div>
+
+    <!-- Nível VIP -->
+    <div style="margin-bottom:12px">
+      <label style="font-size:8px;text-transform:uppercase;letter-spacing:.2em;font-weight:800;color:var(--gold-dim);display:block;margin-bottom:8px;font-family:var(--font-ui)">Nível VIP</label>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+        <button onclick="selVip('Regular',this)" class="vip-btn" style="padding:9px 4px;border-radius:14px;font-size:9px;font-weight:800;cursor:pointer;border:1.5px solid rgba(0,0,0,0.08);background:var(--grey-premium);color:var(--muted);font-family:var(--font-ui);letter-spacing:.04em;text-transform:uppercase">Regular</button>
+        <button onclick="selVip('Silver',this)" class="vip-btn" style="padding:9px 4px;border-radius:14px;font-size:9px;font-weight:800;cursor:pointer;border:1.5px solid rgba(0,0,0,0.08);background:var(--grey-premium);color:var(--muted);font-family:var(--font-ui);letter-spacing:.04em;text-transform:uppercase">Silver ✦</button>
+        <button onclick="selVip('Gold',this)" class="vip-btn" style="padding:9px 4px;border-radius:14px;font-size:9px;font-weight:800;cursor:pointer;border:1.5px solid rgba(0,0,0,0.08);background:var(--grey-premium);color:var(--muted);font-family:var(--font-ui);letter-spacing:.04em;text-transform:uppercase">Gold ★</button>
+        <button onclick="selVip('VIP',this)" class="vip-btn" style="padding:9px 4px;border-radius:14px;font-size:9px;font-weight:800;cursor:pointer;border:1.5px solid rgba(212,175,55,0.4);background:rgba(212,175,55,0.08);color:var(--gold-dim);font-family:var(--font-ui);letter-spacing:.04em;text-transform:uppercase">VIP 💎</button>
+      </div>
+    </div>
+
+    <!-- Pontos -->
+    <div style="margin-bottom:10px">
+      <label style="font-size:8px;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:#8A8A8A;display:block;margin-bottom:6px">Pontos de Fidelidade</label>
+      <input id="f-pts" type="number" placeholder="0" value="0" min="0">
+    </div>
+
+    <!-- Observações -->
+    <span class="fsl">Notas & Preferências</span>
+    <div style="margin-bottom:20px">
+      <textarea id="f-obs" rows="3" placeholder="Preferências, alergias, produtos favoritos..."></textarea>
+    </div>
+
+    <button class="bp" style="width:100%;padding:16px;font-size:11px;margin-top:4px" onclick="saveCli()">
+      <i class="fas fa-check" style="margin-right:8px"></i>Salvar Cliente
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL: PERFIL DO CLIENTE
+═══════════════════════════════════════════ -->
+<div id="m-prof" class="mo">
+  <div class="mc" style="padding-bottom:40px">
+    <div class="mh"></div>
+
+    <!-- Header do perfil -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div id="p-avi" style="width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0;font-family:var(--font-ui)"></div>
+        <div>
+          <p id="p-nome" class="font-display" style="font-size:18px;font-weight:700;color:var(--noir);letter-spacing:-.01em"></p>
+          <div style="display:flex;align-items:center;gap:5px;margin-top:5px">
+            <span id="p-vip" class="cat-pill"></span>
+            <span id="p-cat" class="cat-pill"></span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button onclick="editCli()" style="width:34px;height:34px;border-radius:12px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s">
+          <i class="fas fa-pen" style="color:var(--gold-dim);font-size:12px"></i>
+        </button>
+        <button onclick="clModal('m-prof')" style="width:34px;height:34px;border-radius:12px;background:var(--grey-premium);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center">
+          <i class="fas fa-xmark" style="color:var(--muted);font-size:14px"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Ações Rápidas -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px">
+      <button onclick="waClient()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:16px;border:none;background:rgba(46,125,50,0.06);cursor:pointer;font-family:var(--font-ui);border:1px solid rgba(46,125,50,0.1);transition:all .2s">
+        <i class="fab fa-whatsapp" style="font-size:19px;color:var(--green)"></i>
+        <span style="font-size:7px;font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase">WhatsApp</span>
+      </button>
+      <button onclick="callClient()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:16px;border:none;background:rgba(212,175,55,0.06);cursor:pointer;font-family:var(--font-ui);border:1px solid rgba(212,175,55,0.15);transition:all .2s">
+        <i class="fas fa-phone" style="font-size:19px;color:var(--gold-dim)"></i>
+        <span style="font-size:7px;font-weight:800;color:var(--gold-dim);letter-spacing:.08em;text-transform:uppercase">Ligar</span>
+      </button>
+      <button onclick="addVendaCli()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:16px;border:none;background:rgba(46,125,50,0.06);cursor:pointer;font-family:var(--font-ui);border:1px solid rgba(46,125,50,0.1);transition:all .2s">
+        <i class="fas fa-cart-plus" style="font-size:19px;color:var(--green)"></i>
+        <span style="font-size:7px;font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase">Venda</span>
+      </button>
+      <button onclick="delClient()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:16px;border:none;background:rgba(192,57,43,0.05);cursor:pointer;font-family:var(--font-ui);border:1px solid rgba(192,57,43,0.1);transition:all .2s">
+        <i class="fas fa-trash" style="font-size:19px;color:var(--red)"></i>
+        <span style="font-size:7px;font-weight:800;color:var(--red);letter-spacing:.08em;text-transform:uppercase">Excluir</span>
+      </button>
+    </div>
+
+    <!-- Tabs do perfil -->
+    <div style="display:flex;background:var(--grey-premium);border-radius:18px;padding:3px;gap:3px;margin-bottom:18px;border:1px solid rgba(212,175,55,0.08)">
+      <button class="ptab on" onclick="profTab('info',this)">Info</button>
+      <button class="ptab" onclick="profTab('hist',this)">Histórico</button>
+      <button class="ptab" onclick="profTab('fidelidade',this)">Fidelidade</button>
+    </div>
+
+    <!-- TAB: Info -->
+    <div id="pt-info">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div class="gc" style="padding:10px 12px">
+          <p style="font-size:8px;color:#8A8A8A;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:4px">Total Compras</p>
+          <p class="font-display" style="font-size:20px;font-weight:700;color:#2E7D32" id="p-total">R$ 0</p>
+        </div>
+        <div class="gc" style="padding:10px 12px">
+          <p style="font-size:8px;color:#8A8A8A;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:4px">Última Visita</p>
+          <p class="font-display" style="font-size:14px;font-weight:700;color:#1A1A1A;margin-top:4px" id="p-ult">—</p>
+        </div>
+      </div>
+      <div class="gc" style="margin-bottom:12px">
+        <div style="display:flex;flex-direction:column;gap:10px" id="p-contatos"></div>
+      </div>
+      <div class="gc" id="p-obs-box" style="display:none">
+        <p style="font-size:9px;font-weight:700;color:#8A8A8A;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px">Notas & Preferências</p>
+        <p id="p-obs" style="font-size:13px;color:#1A1A1A;line-height:1.55"></p>
+      </div>
+    </div>
+
+    <!-- TAB: Histórico -->
+    <div id="pt-hist" style="display:none">
+      <div id="hist-list"></div>
+    </div>
+
+    <!-- TAB: Fidelidade -->
+    <div id="pt-fid" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div>
+          <p style="font-size:8px;color:#8A8A8A;text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin-bottom:4px">Pontos Acumulados</p>
+          <p class="font-display" style="font-size:30px;font-weight:700;color:#D4AF37" id="p-pts">0</p>
+          <p style="font-size:10px;color:#8A8A8A;margin-top:3px" id="p-pts-val">= R$ 0,00 em desconto</p>
+        </div>
+        <div class="pts-ring">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <defs>
+              <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#E91E63"/>
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="7"/>
+            <circle id="pts-arc" cx="40" cy="40" r="34" fill="none" stroke="url(#pg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+          </svg>
+          <div class="pts-val">
+            <span style="font-size:11px;font-weight:700;color:#D4AF37" id="pts-pct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gc" style="margin-bottom:14px">
+        <p style="font-size:9px;font-weight:700;color:#8A8A8A;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px">Benefícios do Programa</p>
+        <div id="beneficios"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="number" id="pts-add" placeholder="Adicionar pontos" style="flex:1;min-width:0">
+        <button class="bp" style="padding:11px 18px;white-space:nowrap;font-size:12px;flex-shrink:0" onclick="addPts()">
+          <i class="fas fa-plus" style="margin-right:4px"></i>Adicionar
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+// ── DADOS ────────────────────────────────────────────────
+let clients = JSON.parse(localStorage.getItem('aura_clients')||'[]');
+let cart = {};
+let cliSegVal = 'all';
+let curCliId = null;
+let editMode = false;
+let cadVip = 'Regular';
+let voiceOn = false;
+let stkFilterVal = 'all';
+
+const COLORS = ['#D4AF37','#B76E79','#2E7D32','#1976D2','#7B5EA7','#C9A030','#B8860B','#8B6914'];
+const VIP_STYLES = {
+  Regular:{bg:'rgba(0,0,0,0.05)',color:'#888'},
+  Silver:{bg:'rgba(180,180,180,0.14)',color:'#777'},
+  Gold:{bg:'rgba(212,175,55,0.12)',color:'#C9A030'},
+  VIP:{bg:'rgba(212,175,55,0.22)',color:'#B8860B'}
+};
+const CAT_COLORS = {
+  Perfumaria:{bg:'rgba(183,110,121,0.1)',color:'#B76E79'},
+  Maquiagem:{bg:'rgba(155,79,92,0.1)',color:'#9B4F5C'},
+  Skincare:{bg:'rgba(46,125,50,0.08)',color:'#2E7D32'},
+  Cabelos:{bg:'rgba(212,175,55,0.1)',color:'#C9A030'},
+  Geral:{bg:'rgba(0,0,0,0.05)',color:'#888'}
+};
+
+const MOCK_CLIENTS = [
+  {id:1,nome:'Maria Clara Santos',tel:'(98) 99248-3311',email:'mariaclara@email.com',insta:'@mariaclaras',nasc:'1990-03-15',genero:'F',cat:'Perfumaria',freq:'Quinzenal',vip:'VIP',pts:2840,obs:'Prefere fragrâncias florais. Alérgica a âmbar.',total:18920,ultima:'2026-05-25',hist:[{d:'2026-05-25',p:'Sauvage Dior 100ml',v:389},{d:'2026-04-10',p:'YSL Libre EDP',v:450},{d:'2026-03-01',p:'Lancôme La Vie Est Belle',v:310}]},
+  {id:2,nome:'Ana Beatriz Lima',tel:'(98) 98765-4321',email:'anabea@gmail.com',insta:'@anabealima',nasc:'1995-07-22',genero:'F',cat:'Maquiagem',freq:'Mensal',vip:'Gold',pts:980,obs:'Prefere produtos veganos. Pele clara.',total:6540,ultima:'2026-05-18',hist:[{d:'2026-05-18',p:'Base MAC Studio Fix',v:189},{d:'2026-04-22',p:'Paleta Urban Decay',v:290}]},
+  {id:3,nome:'Carlos Eduardo',tel:'(98) 91234-5678',email:'carlos@email.com',insta:'',nasc:'1988-11-30',genero:'M',cat:'Perfumaria',freq:'Mensal',vip:'Silver',pts:450,obs:'Gosta de perfumes amadeirados e orientais.',total:4200,ultima:'2026-04-30',hist:[{d:'2026-04-30',p:'Bleu de Chanel EDP',v:420}]},
+  {id:4,nome:'Fernanda Rocha',tel:'(98) 99876-5432',email:'fernanda@email.com',insta:'@fernandarocha',nasc:'2000-05-30',genero:'F',cat:'Skincare',freq:'Semanal',vip:'Gold',pts:1200,obs:'Pele sensível. Foco em hidratação e proteção solar.',total:9870,ultima:'2026-05-28',hist:[{d:'2026-05-28',p:'La Roche-Posay Serum B3',v:220},{d:'2026-05-10',p:'Bioderma Sensibio Gel',v:145},{d:'2026-04-01',p:'Anew Vitamina C',v:189}]},
+  {id:5,nome:'João Paulo Matos',tel:'(98) 91111-2222',email:'joao@empresa.com',insta:'',nasc:'1985-01-15',genero:'M',cat:'Geral',freq:'Esporádico',vip:'Regular',pts:120,obs:'',total:1580,ultima:'2026-02-14',hist:[{d:'2026-02-14',p:'Kit Presente Premium',v:280}]},
+];
+
+const PRODUCTS = [
+  {id:1,nome:'Sauvage Dior',marca:'Dior',cat:'Perfume Masculino',preco:389,custo:180,estq:3,min:5,emoji:'🧴'},
+  {id:2,nome:'YSL Libre EDP',marca:'YSL',cat:'Perfume Feminino',preco:450,custo:200,estq:8,min:4,emoji:'💜'},
+  {id:3,nome:'La Vie Est Belle',marca:'Lancôme',cat:'Perfume Feminino',preco:310,custo:145,estq:2,min:4,emoji:'🌸'},
+  {id:4,nome:'Bleu de Chanel',marca:'Chanel',cat:'Perfume Masculino',preco:420,custo:190,estq:12,min:5,emoji:'💙'},
+  {id:5,nome:'Base MAC Studio Fix',marca:'MAC',cat:'Maquiagem',preco:189,custo:80,estq:1,min:6,emoji:'💄'},
+  {id:6,nome:'La Roche-Posay Serum',marca:'La Roche',cat:'Skincare',preco:220,custo:95,estq:15,min:5,emoji:'✨'},
+  {id:7,nome:'Hidratante Bioderma',marca:'Bioderma',cat:'Skincare',preco:145,custo:60,estq:0,min:8,emoji:'💧'},
+];
+
+const RECEIVABLE = [
+  {nome:'Maria Clara Santos',desc:'Compra Parcelada',valor:389,venc:'2026-06-05',parc:'2/3'},
+  {nome:'Fernanda Rocha',desc:'Pedido Online',valor:220,venc:'2026-06-10',parc:'1/2'},
+  {nome:'Ana Beatriz Lima',desc:'Fatura Mensal',valor:189,venc:'2026-06-15',parc:'1/1'},
+  {nome:'Carlos Eduardo',desc:'Compra Parcelada',valor:420,venc:'2026-06-20',parc:'1/3'},
+];
+const PAYABLE = [
+  {nome:'Fornecedor Dior',desc:'Reposição Perfumes',valor:1800,venc:'2026-06-08'},
+  {nome:'Aluguel Loja',desc:'Junho 2026',valor:1480,venc:'2026-06-10'},
+  {nome:'Fornecedor MAC',desc:'Reposição Maquiagem',valor:500,venc:'2026-06-22'},
+];
+
+// ── INIT ─────────────────────────────────────────────────
+function init(){
+  if(clients.length===0){clients=MOCK_CLIENTS;save();}
+  renderHome();
+  renderStk();
+  renderSl();
+  renderFin();
+  renderStats();
+  renderCli();
+  renderInsights();
+  buildChart();
+}
+
+function save(){localStorage.setItem('aura_clients',JSON.stringify(clients));}
+
+// ── HELPERS ───────────────────────────────────────────────
+function getInitials(nome){
+  const p=nome.trim().split(' ');
+  return p.length>=2?p[0][0]+p[1][0]:nome.slice(0,2).toUpperCase();
+}
+function getColor(nome){
+  let h=0;for(const c of nome){h=c.charCodeAt(0)+((h<<5)-h);}
+  return COLORS[Math.abs(h)%COLORS.length];
+}
+function fmtDate(d){
+  if(!d)return'—';
+  const[y,m,day]=d.split('-');return`${day}/${m}/${y}`;
+}
+function fmtMoney(v){return'R$ '+Number(v).toLocaleString('pt-BR');}
+
+// ── NAVIGATION ───────────────────────────────────────────
+const SCREEN_MAP={home:'s-home',estoque:'s-estoque',vendas:'s-vendas',fin:'s-fin',cli:'s-cli',rel:'s-rel'};
+const HDR_ACTIONS={cli:{label:'Novo Cliente',fn:'openCad'},estoque:{label:'Cadastrar',fn:'openScanner'},vendas:{label:'Venda',fn:null}};
+
+function go(s){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  const sid=SCREEN_MAP[s]||('s-'+s);
+  const sc=document.getElementById(sid);
+  if(sc)sc.classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>{
+    b.classList.toggle('on',b.dataset.s===s);
+  });
+  // header action button
+  const btn=document.getElementById('hdr-action-btn');
+  const lbl=document.getElementById('hdr-action-label');
+  if(HDR_ACTIONS[s]){btn.style.display='flex';lbl.textContent=HDR_ACTIONS[s].label;}
+  else btn.style.display='none';
+}
+
+function headerAction(){
+  const active=document.querySelector('.nb.on');
+  if(active&&active.dataset.s==='cli') openCad();
+}
+
+function navCenter(){
+  const cur=document.querySelector('.nb.on');
+  if(cur&&cur.dataset.s==='cli') openCad();
+  else openScanner();
+}
+
+// ── HOME ──────────────────────────────────────────────────
+function renderHome(){
+  const insights=[
+    'Sauvage Dior está em estoque crítico — você vende em média 4 unidades/semana.',
+    `${clients.filter(c=>c.vip==='VIP'||c.vip==='Gold').length} clientes VIP respondem por ~60% do faturamento. Considere uma ação exclusiva.`,
+    'Hidratante Bioderma zerou o estoque. Reposição urgente recomendada.',
+    'Ticket médio subiu 5% esta semana. Perfumaria lidera as vendas.',
+    `Base de clientes: ${clients.length} cadastrados, ${clients.filter(c=>c.vip==='VIP').length} são clientes VIP.`
+  ];
+  document.getElementById('ai-text').textContent=insights[Math.floor(Math.random()*insights.length)];
+
+  // critical stock
+  const crit=PRODUCTS.filter(p=>p.estq<=p.min).slice(0,3);
+  document.getElementById('crit-list').innerHTML=crit.map(p=>{
+    const pct=Math.round((p.estq/p.min)*100);
+    const col=p.estq===0?'#C0392B':p.estq<p.min?'#B45309':'#2E7D32';
+    return`<div class="gc" style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+      <div style="width:40px;height:40px;border-radius:14px;background:${col}11;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid ${col}22">${p.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:13px;font-weight:600;color:#121212;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Poppins',sans-serif">${p.nome}</p>
+        <div style="height:3px;background:rgba(0,0,0,0.05);border-radius:4px;margin-top:6px;overflow:hidden">
+          <div style="height:100%;width:${Math.min(pct,100)}%;background:${col};border-radius:4px;transition:width .6s cubic-bezier(.25,.46,.45,.94)"></div>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <p style="font-size:15px;font-weight:700;color:${col};font-family:'Playfair Display',serif">${p.estq}</p>
+        <p style="font-size:8px;color:#888;font-family:'Montserrat',sans-serif;letter-spacing:.06em">/${p.min} min</p>
+      </div>
+    </div>`;
+  }).join('');
+
+  // top sales
+  const top=[...PRODUCTS].sort((a,b)=>b.preco-a.preco).slice(0,3);
+  document.getElementById('top-list').innerHTML=top.map((p,i)=>`
+    <div class="gc" style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+      <div style="width:30px;height:30px;border-radius:10px;background:${i===0?'linear-gradient(135deg,#D4AF37,#C9A030)':i===1?'linear-gradient(135deg,#B0B0B0,#888)':'linear-gradient(135deg,#C87533,#8B5E3C)'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:${i===0?'#121212':'#fff'};flex-shrink:0;font-family:'Montserrat',sans-serif">${i+1}</div>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:13px;font-weight:600;color:#121212;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Poppins',sans-serif">${p.nome}</p>
+        <p style="font-size:9px;color:#888;margin-top:1px;font-family:'Montserrat',sans-serif;letter-spacing:.04em">${p.marca} · ${p.cat}</p>
+      </div>
+      <p style="font-size:14px;font-weight:700;color:#2E7D32;flex-shrink:0;font-family:'Playfair Display',serif">${fmtMoney(p.preco)}</p>
+    </div>`).join('');
+}
+
+function buildChart(){
+  const ctx=document.getElementById('ch-cf');
+  if(!ctx)return;
+  const labels=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  const data=[1820,2100,1650,2847,1900,3200,2650];
+  new Chart(ctx,{
+    type:'line',
+    data:{labels,datasets:[{data,fill:true,
+      backgroundColor:(ctx2)=>{const g=ctx2.chart.ctx.createLinearGradient(0,0,0,130);g.addColorStop(0,'rgba(233,30,99,0.15)');g.addColorStop(1,'rgba(233,30,99,0)');return g;},
+      borderColor:'#E91E63',borderWidth:2.5,pointRadius:0,pointHoverRadius:5,tension:.45}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'R$ '+c.parsed.y.toLocaleString('pt-BR')}}},scales:{x:{grid:{display:false},ticks:{font:{size:9,family:"'DM Sans'"},color:'#AAAAAA'}},y:{display:false}}}
+  });
+}
+
+// ── ESTOQUE ───────────────────────────────────────────────
+function renderStk(){
+  const q=(document.getElementById('stk-s')||{}).value?.toLowerCase()||'';
+  const list=PRODUCTS.filter(p=>{
+    if(q&&!p.nome.toLowerCase().includes(q)&&!p.marca.toLowerCase().includes(q))return false;
+    if(stkFilterVal==='green')return p.estq>p.min;
+    if(stkFilterVal==='yellow')return p.estq>0&&p.estq<=p.min;
+    if(stkFilterVal==='red')return p.estq===0;
+    return true;
+  });
+  const el=document.getElementById('stk-list');
+  if(!el)return;
+  el.innerHTML=list.map(p=>{
+    const pct=Math.min(Math.round((p.estq/p.min)*100),100);
+    const col=p.estq===0?'#E91E63':p.estq<=p.min?'#F57C00':'#2E7D32';
+    const label=p.estq===0?'Esgotado':p.estq<=p.min?'Atenção':'Ideal';
+    return`<div class="gc" style="display:flex;align-items:center;gap:12px;padding:14px">
+      <div style="width:42px;height:42px;border-radius:14px;background:${col}11;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${p.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
+          <p style="font-size:13px;font-weight:600;color:#1A1A1A">${p.nome}</p>
+          <span style="font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;background:${col}14;color:${col}">${label}</span>
+        </div>
+        <p style="font-size:9px;color:#8A8A8A;margin-bottom:6px">${p.marca} · ${p.cat}</p>
+        <div style="height:4px;background:rgba(0,0,0,0.06);border-radius:4px;overflow:hidden">
+          <div style="height:100%;width:${pct}%;background:${col};border-radius:4px;transition:width .5s"></div>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;margin-left:4px">
+        <p style="font-size:16px;font-weight:700;color:${col}">${p.estq}</p>
+        <p style="font-size:8px;color:#8A8A8A">un</p>
+      </div>
+    </div>`;
+  }).join('')||`<div class="empty"><i class="fas fa-box-open"></i><p style="font-size:14px;color:#8A8A8A">Nenhum produto encontrado</p></div>`;
+}
+
+function stkFilter(val,btn){
+  stkFilterVal=val;
+  document.querySelectorAll('.sf').forEach(b=>{
+    b.style.background='#fff';b.style.color='#8A8A8A';b.style.borderColor='rgba(0,0,0,0.06)';
+  });
+  btn.style.background='linear-gradient(135deg,rgba(233,30,99,0.08),rgba(183,110,121,0.08))';
+  btn.style.color='#E91E63';btn.style.borderColor='rgba(233,30,99,0.12)';
+  renderStk();
+}
+
+// ── VENDAS ────────────────────────────────────────────────
+function renderSl(){
+  const q=(document.getElementById('sl-s')||{}).value?.toLowerCase()||'';
+  const list=PRODUCTS.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.marca.toLowerCase().includes(q));
+  const el=document.getElementById('sl-list');if(!el)return;
+  el.innerHTML=list.map(p=>`
+    <div class="gc" style="display:flex;align-items:center;gap:12px;padding:14px">
+      <div style="width:42px;height:42px;border-radius:14px;background:rgba(233,30,99,0.05);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${p.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:13px;font-weight:600;color:#1A1A1A">${p.nome}</p>
+        <p style="font-size:9px;color:#8A8A8A;margin-top:1px">${p.marca} · Estq: ${p.estq}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <p style="font-size:14px;font-weight:700;color:#2E7D32">${fmtMoney(p.preco)}</p>
+        <button onclick="addCart(${p.id})" style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#E91E63,#B76E79);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center">
+          <i class="fas fa-plus" style="color:#fff;font-size:12px"></i>
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function addCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  cart[id]=(cart[id]||0)+1;
+  renderCart();toast(`${p.nome} adicionado ✓`);
+}
+function clrCart(){cart={};renderCart();}
+
+function renderCart(){
+  const ids=Object.keys(cart);
+  document.getElementById('cart-sec').style.display=ids.length?'block':'none';
+  if(!ids.length)return;
+  let sub=0;
+  document.getElementById('cart-items').innerHTML=ids.map(id=>{
+    const p=PRODUCTS.find(x=>x.id==id);if(!p)return'';
+    sub+=p.preco*cart[id];
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.04)">
+      <span style="font-size:16px">${p.emoji}</span>
+      <div style="flex:1"><p style="font-size:12px;font-weight:600;color:#1A1A1A">${p.nome}</p></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button onclick="adjCart(${id},-1)" style="width:24px;height:24px;border-radius:8px;background:#F8F5F2;border:none;cursor:pointer;font-weight:700;color:#8A8A8A;font-size:14px;line-height:1">−</button>
+        <span style="font-size:13px;font-weight:700;color:#1A1A1A;min-width:16px;text-align:center">${cart[id]}</span>
+        <button onclick="adjCart(${id},1)" style="width:24px;height:24px;border-radius:8px;background:rgba(233,30,99,0.08);border:none;cursor:pointer;font-weight:700;color:#E91E63;font-size:14px;line-height:1">+</button>
+        <span style="font-size:13px;font-weight:700;color:#2E7D32;min-width:56px;text-align:right">${fmtMoney(p.preco*cart[id])}</span>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('c-sub').textContent=fmtMoney(sub);
+  document.getElementById('c-tot').textContent=fmtMoney(sub);
+}
+
+function adjCart(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  renderCart();
+}
+
+// ── FINANCEIRO ────────────────────────────────────────────
+function renderFin(){
+  document.getElementById('fin-rec').innerHTML=RECEIVABLE.map(r=>`
+    <div class="gc" style="display:flex;align-items:center;gap:12px;padding:14px">
+      <div style="width:38px;height:38px;border-radius:12px;background:rgba(46,125,50,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <i class="fas fa-arrow-down" style="color:#2E7D32;font-size:14px"></i>
+      </div>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:13px;font-weight:600;color:#1A1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.nome}</p>
+        <p style="font-size:9px;color:#8A8A8A;margin-top:1px">${r.desc} · Parcela ${r.parc}</p>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <p style="font-size:14px;font-weight:700;color:#2E7D32">${fmtMoney(r.valor)}</p>
+        <p style="font-size:9px;color:#8A8A8A">${fmtDate(r.venc)}</p>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('fin-pag').innerHTML=PAYABLE.map(p=>`
+    <div class="gc" style="display:flex;align-items:center;gap:12px;padding:14px">
+      <div style="width:38px;height:38px;border-radius:12px;background:rgba(233,30,99,0.06);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <i class="fas fa-arrow-up" style="color:#E91E63;font-size:14px"></i>
+      </div>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:13px;font-weight:600;color:#1A1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.nome}</p>
+        <p style="font-size:9px;color:#8A8A8A;margin-top:1px">${p.desc}</p>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <p style="font-size:14px;font-weight:700;color:#E91E63">${fmtMoney(p.valor)}</p>
+        <p style="font-size:9px;color:#8A8A8A">${fmtDate(p.venc)}</p>
+      </div>
+    </div>`).join('');
+}
+
+function finTab(tab,btn){
+  document.querySelectorAll('.ft').forEach(b=>{b.style.background='transparent';b.style.color='#8A8A8A';});
+  btn.style.background=tab==='rec'?'linear-gradient(135deg,rgba(46,125,50,0.08),rgba(46,125,50,0.1))':'linear-gradient(135deg,rgba(233,30,99,0.06),rgba(183,110,121,0.08))';
+  btn.style.color=tab==='rec'?'#2E7D32':'#E91E63';
+  document.getElementById('fin-rec').style.display=tab==='rec'?'flex':'none';
+  document.getElementById('fin-pag').style.display=tab==='pag'?'flex':'none';
+}
+
+// ── CLIENTES ──────────────────────────────────────────────
+function renderStats(){
+  const today=new Date();
+  const m=today.getMonth(),d=today.getDate();
+  document.getElementById('stat-total').textContent=clients.length;
+  document.getElementById('stat-vip').textContent=clients.filter(c=>c.vip==='VIP'||c.vip==='Gold').length;
+  document.getElementById('stat-bday').textContent=clients.filter(c=>{
+    if(!c.nasc)return false;
+    const b=new Date(c.nasc);return b.getMonth()===m&&b.getDate()===d;
+  }).length;
+}
+
+function renderInsights(){
+  const c=clients;
+  const insights=[
+    `${c.filter(x=>x.vip==='VIP').length} clientes VIP respondem por aproximadamente 60% do faturamento — priorize comunicação personalizada.`,
+    `Base de ${c.length} clientes cadastrados. ${c.filter(x=>x.cat==='Perfumaria').length} são fãs de Perfumaria.`,
+    `${c.filter(x=>{if(!x.ultima)return true;return(new Date()-new Date(x.ultima))/(86400000)>60;}).length} clientes inativos há mais de 60 dias — considere uma campanha de reativação.`,
+    `Programa de fidelidade: média de ${Math.round(c.reduce((a,x)=>a+(x.pts||0),0)/Math.max(c.length,1))} pontos por cliente.`,
+  ];
+  const el=document.getElementById('cli-insight');
+  if(el)el.textContent=insights[Math.floor(Math.random()*insights.length)];
+}
+
+function cliSegment(type,btn){
+  cliSegVal=type;
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderCli();
+}
+
+function renderCli(){
+  const q=(document.getElementById('cli-s')||{}).value?.toLowerCase()||'';
+  const today=new Date();
+  const m=today.getMonth(),d=today.getDate();
+  let list=clients.filter(c=>{
+    if(q&&!c.nome.toLowerCase().includes(q)&&!(c.tel||'').includes(q))return false;
+    if(cliSegVal==='vip')return c.vip==='VIP'||c.vip==='Gold';
+    if(cliSegVal==='aniver'){if(!c.nasc)return false;const b=new Date(c.nasc);return b.getMonth()===m&&b.getDate()===d;}
+    if(cliSegVal==='inativos'){if(!c.ultima)return true;return(today-new Date(c.ultima))/(86400000)>60;}
+    return true;
+  });
+
+  const el=document.getElementById('cli-list');if(!el)return;
+  if(!list.length){
+    el.innerHTML=`<div class="empty"><i class="fas fa-user-slash"></i><p style="font-size:14px;font-weight:600;color:#8A8A8A">Nenhum cliente encontrado</p><p style="font-size:12px;color:#AAAAAA;margin-top:4px">Tente outro filtro ou cadastre um novo</p></div>`;
+    return;
+  }
+  el.innerHTML=list.map(c=>{
+    const ini=getInitials(c.nome),col=getColor(c.nome);
+    const vipS=VIP_STYLES[c.vip]||VIP_STYLES.Regular;
+    const catS=CAT_COLORS[c.cat]||CAT_COLORS.Geral;
+    const isBday=c.nasc&&new Date(c.nasc).getMonth()===m&&new Date(c.nasc).getDate()===d;
+    return`<div class="cli-card" onclick="openProf(${c.id})">
+      <div class="avi" style="background:${col}1A;color:${col}">${ini}</div>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:14px;font-weight:600;color:#1A1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px">${c.nome}${isBday?' 🎂':''}</p>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+          <span class="cat-pill" style="background:${vipS.bg};color:${vipS.color}">${c.vip}</span>
+          <span class="cat-pill" style="background:${catS.bg};color:${catS.color}">${c.cat}</span>
+          <span style="font-size:8px;color:#AAAAAA">${c.freq||''}</span>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <p style="font-size:13px;font-weight:700;color:#2E7D32">${fmtMoney(c.total||0)}</p>
+        <p style="font-size:9px;color:#AAAAAA;margin-top:2px">${c.pts||0} pts</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openProf(id){
+  curCliId=id;
+  const c=clients.find(x=>x.id===id);if(!c)return;
+  const col=getColor(c.nome),ini=getInitials(c.nome);
+  const vipS=VIP_STYLES[c.vip]||VIP_STYLES.Regular;
+  const catS=CAT_COLORS[c.cat]||CAT_COLORS.Geral;
+
+  const avi=document.getElementById('p-avi');
+  avi.textContent=ini;
+  avi.style.cssText=`width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0;font-family:'DM Sans',sans-serif;background:${col}1A;color:${col}`;
+  document.getElementById('p-nome').textContent=c.nome;
+  const pv=document.getElementById('p-vip');
+  pv.textContent=c.vip;pv.style.cssText=`display:inline-flex;align-items:center;padding:2px 8px;border-radius:8px;font-size:8px;font-weight:700;letter-spacing:.05em;background:${vipS.bg};color:${vipS.color}`;
+  const pc=document.getElementById('p-cat');
+  pc.textContent=c.cat;pc.style.cssText=`display:inline-flex;align-items:center;padding:2px 8px;border-radius:8px;font-size:8px;font-weight:700;letter-spacing:.05em;background:${catS.bg};color:${catS.color}`;
+
+  document.getElementById('p-total').textContent=fmtMoney(c.total||0);
+  document.getElementById('p-ult').textContent=c.ultima?fmtDate(c.ultima):'—';
+
+  let ct='';
+  if(c.tel)ct+=`<div style="display:flex;align-items:center;gap:8px"><i class="fas fa-phone" style="color:#E91E63;font-size:13px;width:16px;text-align:center"></i><span style="font-size:13px;color:#1A1A1A">${c.tel}</span></div>`;
+  if(c.email)ct+=`<div style="display:flex;align-items:center;gap:8px"><i class="fas fa-envelope" style="color:#E91E63;font-size:13px;width:16px;text-align:center"></i><span style="font-size:13px;color:#1A1A1A">${c.email}</span></div>`;
+  if(c.insta)ct+=`<div style="display:flex;align-items:center;gap:8px"><i class="fab fa-instagram" style="color:#E91E63;font-size:13px;width:16px;text-align:center"></i><span style="font-size:13px;color:#1A1A1A">${c.insta}</span></div>`;
+  if(c.nasc)ct+=`<div style="display:flex;align-items:center;gap:8px"><i class="fas fa-cake-candles" style="color:#D4AF37;font-size:13px;width:16px;text-align:center"></i><span style="font-size:13px;color:#1A1A1A">${fmtDate(c.nasc)}${c.genero?' · '+{F:'Feminino',M:'Masculino',O:'Outro'}[c.genero]:''}</span></div>`;
+  document.getElementById('p-contatos').innerHTML=ct||'<p style="font-size:12px;color:#AAAAAA">Nenhum contato cadastrado</p>';
+
+  const ob=document.getElementById('p-obs-box');
+  if(c.obs){ob.style.display='block';document.getElementById('p-obs').textContent=c.obs;}else{ob.style.display='none';}
+
+  // histórico
+  const hl=document.getElementById('hist-list');
+  if(c.hist&&c.hist.length){
+    hl.innerHTML=c.hist.map(h=>`<div class="tl-item">
+      <div class="tl-dot" style="background:rgba(233,30,99,0.08)"><i class="fas fa-bag-shopping" style="color:#E91E63;font-size:11px"></i></div>
+      <div style="flex:1;padding-top:5px;min-width:0">
+        <p style="font-size:13px;font-weight:600;color:#1A1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h.p}</p>
+        <p style="font-size:10px;color:#8A8A8A;margin-top:2px">${fmtDate(h.d)}</p>
+      </div>
+      <p style="font-size:13px;font-weight:700;color:#2E7D32;padding-top:5px;flex-shrink:0;margin-left:8px">${fmtMoney(h.v)}</p>
+    </div>`).join('');
+  }else{
+    hl.innerHTML=`<div class="empty"><i class="fas fa-receipt"></i><p style="font-size:13px;color:#8A8A8A">Sem compras registradas</p></div>`;
+  }
+
+  // fidelidade
+  const pts=c.pts||0;
+  document.getElementById('p-pts').textContent=pts;
+  document.getElementById('p-pts-val').textContent=`= R$ ${(pts*0.1).toFixed(2).replace('.',',')} em desconto`;
+  const pct=Math.min(pts/3000,1);
+  document.getElementById('pts-pct').textContent=Math.round(pct*100)+'%';
+  document.getElementById('pts-arc').style.strokeDashoffset=213.6*(1-pct);
+  const bens=[{pts:500,label:'5% de desconto',ic:'fas fa-tag'},{pts:1000,label:'Frete grátis',ic:'fas fa-truck'},{pts:2000,label:'Brinde exclusivo',ic:'fas fa-gift'},{pts:3000,label:'Dia VIP completo',ic:'fas fa-crown'}];
+  document.getElementById('beneficios').innerHTML=bens.map(b=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.04)">
+      <div style="width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:${pts>=b.pts?'rgba(212,175,55,0.1)':'rgba(0,0,0,0.04)'}">
+        <i class="${b.ic}" style="font-size:13px;color:${pts>=b.pts?'#D4AF37':'#CCCCCC'}"></i>
+      </div>
+      <div style="flex:1"><p style="font-size:12px;font-weight:600;color:${pts>=b.pts?'#1A1A1A':'#AAAAAA'}">${b.label}</p><p style="font-size:9px;color:#AAAAAA">${b.pts} pontos</p></div>
+      ${pts>=b.pts?`<span style="font-size:9px;font-weight:700;color:#2E7D32;background:rgba(46,125,50,0.08);padding:3px 8px;border-radius:8px">Disponível</span>`:`<span style="font-size:9px;color:#AAAAAA">${b.pts-pts} pts</span>`}
+    </div>`).join('');
+
+  profTab('info',document.querySelector('.ptab'));
+  openModal('m-prof');
+}
+
+function profTab(tab,btn){
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  document.getElementById('pt-info').style.display=tab==='info'?'block':'none';
+  document.getElementById('pt-hist').style.display=tab==='hist'?'block':'none';
+  document.getElementById('pt-fid').style.display=tab==='fidelidade'?'block':'none';
+}
+
+function addPts(){
+  const v=parseInt(document.getElementById('pts-add').value)||0;
+  if(!v||!curCliId)return;
+  const c=clients.find(x=>x.id===curCliId);if(!c)return;
+  c.pts=(c.pts||0)+v;save();
+  document.getElementById('pts-add').value='';
+  openProf(curCliId);
+  toast(`+${v} pontos adicionados! 🌟`);
+}
+
+// ── CADASTRO ─────────────────────────────────────────────
+function openCad(){
+  editMode=false;cadVip='Regular';
+  document.getElementById('cad-title').textContent='Novo Cliente';
+  ['f-nome','f-tel','f-email','f-insta','f-obs'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-nasc').value='';
+  document.getElementById('f-genero').value='';
+  document.getElementById('f-cat').value='Perfumaria';
+  document.getElementById('f-freq').value='Mensal';
+  document.getElementById('f-pts').value='0';
+  const avi=document.getElementById('cad-avi');
+  avi.textContent='??';avi.style.color='#E91E63';
+  avi.style.background='linear-gradient(135deg,rgba(233,30,99,0.1),rgba(183,110,121,0.15))';
+  resetVipBtns();
+  openModal('m-cad');
+}
+
+function editCli(){
+  const c=clients.find(x=>x.id===curCliId);if(!c)return;
+  editMode=true;cadVip=c.vip||'Regular';
+  clModal('m-prof');
+  document.getElementById('cad-title').textContent='Editar Cliente';
+  document.getElementById('f-nome').value=c.nome||'';
+  document.getElementById('f-tel').value=c.tel||'';
+  document.getElementById('f-email').value=c.email||'';
+  document.getElementById('f-insta').value=c.insta||'';
+  document.getElementById('f-nasc').value=c.nasc||'';
+  document.getElementById('f-genero').value=c.genero||'';
+  document.getElementById('f-cat').value=c.cat||'Perfumaria';
+  document.getElementById('f-freq').value=c.freq||'Mensal';
+  document.getElementById('f-pts').value=c.pts||0;
+  document.getElementById('f-obs').value=c.obs||'';
+  onCadName();
+  resetVipBtns();
+  document.querySelectorAll('.vip-btn').forEach(b=>{if(b.textContent.trim().startsWith(cadVip))highlightVipBtn(b,cadVip);});
+  openModal('m-cad');
+}
+
+function resetVipBtns(){
+  document.querySelectorAll('.vip-btn').forEach(b=>{b.style.background='#F8F5F2';b.style.color='#8A8A8A';b.style.borderColor='rgba(0,0,0,0.08)';});
+}
+
+function selVip(v,btn){
+  cadVip=v;resetVipBtns();highlightVipBtn(btn,v);
+}
+
+function highlightVipBtn(btn,v){
+  const vc={VIP:'#D4AF37',Gold:'#C9A030',Silver:'#757575',Regular:'#8A8A8A'};
+  const cc=vc[v]||'#8A8A8A';
+  btn.style.color=cc;btn.style.borderColor=cc+'44';btn.style.background=cc+'14';
+}
+
+function onCadName(){
+  const n=document.getElementById('f-nome').value.trim();
+  const avi=document.getElementById('cad-avi');
+  if(n.length<2){avi.textContent='??';return;}
+  const col=getColor(n);
+  avi.textContent=getInitials(n);
+  avi.style.color=col;
+  avi.style.background=col+'1A';
+}
+
+function saveCli(){
+  const nome=document.getElementById('f-nome').value.trim();
+  if(!nome){toast('⚠️ Nome é obrigatório!');return;}
+  const data={
+    nome,tel:document.getElementById('f-tel').value.trim(),
+    email:document.getElementById('f-email').value.trim(),
+    insta:document.getElementById('f-insta').value.trim(),
+    nasc:document.getElementById('f-nasc').value,
+    genero:document.getElementById('f-genero').value,
+    cat:document.getElementById('f-cat').value,
+    freq:document.getElementById('f-freq').value,
+    vip:cadVip,
+    pts:parseInt(document.getElementById('f-pts').value)||0,
+    obs:document.getElementById('f-obs').value.trim(),
+  };
+  if(editMode&&curCliId){
+    const idx=clients.findIndex(x=>x.id===curCliId);
+    if(idx>-1){
+      const old=clients[idx];
+      clients[idx]={...old,...data,id:curCliId};
+    }
+  }else{
+    clients.unshift({...data,id:Date.now(),total:0,ultima:'',hist:[]});
+  }
+  save();clModal('m-cad');
+  renderStats();renderCli();renderInsights();
+  toast(editMode?'Cliente atualizado ✅':'Cliente cadastrado! 🎉');
+}
+
+function delClient(){
+  if(!curCliId)return;
+  const c=clients.find(x=>x.id===curCliId);
+  if(!confirm(`Excluir ${c?.nome||'cliente'}?`))return;
+  clients=clients.filter(x=>x.id!==curCliId);
+  save();clModal('m-prof');
+  renderStats();renderCli();
+  toast('Cliente removido');
+}
+
+function waClient(){
+  const c=clients.find(x=>x.id===curCliId);
+  if(c&&c.tel){const n=c.tel.replace(/\D/g,'');window.open('https://wa.me/55'+n,'_blank');}
+  else toast('Número não cadastrado');
+}
+function callClient(){
+  const c=clients.find(x=>x.id===curCliId);
+  if(c&&c.tel)window.location.href='tel:'+c.tel.replace(/\D/g,'');
+  else toast('Número não cadastrado');
+}
+function addVendaCli(){clModal('m-prof');go('vendas');toast('Selecione os produtos para a venda');}
+
+// ── SCANNER ───────────────────────────────────────────────
+function openScanner(){document.getElementById('scanner').style.display='flex';}
+function closeScanner(){document.getElementById('scanner').style.display='none';}
+function simScan(){
+  closeScanner();
+  const p=PRODUCTS[Math.floor(Math.random()*PRODUCTS.length)];
+  addCart(p.id);go('vendas');
+  toast(`${p.emoji} ${p.nome} escaneado!`);
+}
+
+// ── VOZ ───────────────────────────────────────────────────
+function toggleVoice(){
+  voiceOn=!voiceOn;
+  const btn=document.getElementById('vbtn');
+  const stat=document.getElementById('vstat');
+  if(voiceOn){
+    btn.style.transform='scale(1.12)';
+    btn.style.boxShadow='0 6px 30px rgba(233,30,99,0.55)';
+    stat.textContent='Ouvindo... fale seu relatório';
+    stat.style.color='#E91E63';
+    setTimeout(()=>{voiceOn=false;btn.style.transform='';btn.style.boxShadow='0 6px 24px rgba(233,30,99,0.35)';stat.textContent='Toque para falar';stat.style.color='#8A8A8A';toast('Relatório de vendas gerado!');},3000);
+  }
+}
+
+// ── MODALS & UTILS ────────────────────────────────────────
+function openModal(id){document.getElementById(id).classList.add('open');}
+function clModal(id){document.getElementById(id).classList.remove('open');}
+
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)';},2600);
+}
+
+// ── START ─────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
